@@ -90,7 +90,7 @@ function initConverter() {
     }
     try {
       const { gy, gm, gd } = toGregorian(jy, jm, jd);
-      jResult.textContent = `${GREGORIAN_MONTHS[gm - 1]} ${gd}, ${gy}`;
+      jResult.textContent = `${gd} ${GREGORIAN_MONTHS[gm - 1]} ${gy}`;
     } catch {
       showError(jResult, 'That date is outside the range this converter supports.');
     }
