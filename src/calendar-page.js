@@ -1,5 +1,5 @@
 import './style.css';
-import { PERSIAN_NUMBERS } from './numbers.js';
+import { PERSIAN_NUMBERS, toPersianDigits } from './numbers.js';
 import { WEEKDAYS, RELATIVE_DAYS, TIME_PHRASES } from './dateVocab.js';
 import { toJalaali, toGregorian, JALAALI_MONTH_NAMES, jalaaliMonthLength } from './jalaali.js';
 
@@ -70,7 +70,9 @@ function initConverter() {
     try {
       const { jy, jm, jd } = toJalaali(gy, gm, gd);
       const month = JALAALI_MONTH_NAMES[jm - 1];
-      gResult.innerHTML = `${jd} ${month.romanized} ${jy} — <span class="fa" dir="rtl">${jd} ${month.fa} ${jy}</span>`;
+      const faDay = toPersianDigits(jd);
+      const faYear = toPersianDigits(jy);
+      gResult.innerHTML = `${jd} ${month.romanized} ${jy} — <span class="fa" dir="rtl">${faDay} ${month.fa} ${faYear}</span>`;
     } catch {
       showError(gResult, 'That date is outside the range this converter supports.');
     }

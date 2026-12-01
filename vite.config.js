@@ -11,7 +11,7 @@ export default defineConfig({
       input: {
         main: resolve(__dirname, 'index.html'),
         calendar: resolve(__dirname, 'calendar.html'),
-        culture: resolve(__dirname, 'culture.html'),
+        about: resolve(__dirname, 'about.html'),
       },
     },
   },

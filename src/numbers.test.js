@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { PERSIAN_NUMBERS } from './numbers.js';
+import { PERSIAN_NUMBERS, toPersianDigits } from './numbers.js';
 
 describe('PERSIAN_NUMBERS', () => {
   it('covers every integer from 0 to 100 once, in order', () => {
@@ -22,5 +22,17 @@ describe('PERSIAN_NUMBERS', () => {
   it('uses the bare tens word for exact multiples of ten', () => {
     expect(PERSIAN_NUMBERS[20]).toMatchObject({ fa: 'بیست', tr: 'bīst' });
     expect(PERSIAN_NUMBERS[90]).toMatchObject({ fa: 'نود', tr: 'navad' });
+  });
+});
+
+describe('toPersianDigits', () => {
+  it('maps each Latin digit to its Persian-script equivalent', () => {
+    expect(toPersianDigits(0)).toBe('۰');
+    expect(toPersianDigits(1403)).toBe('۱۴۰۳');
+    expect(toPersianDigits('09')).toBe('۰۹');
+  });
+
+  it('leaves non-digit characters untouched', () => {
+    expect(toPersianDigits('1403-09-09')).toBe('۱۴۰۳-۰۹-۰۹');
   });
 });

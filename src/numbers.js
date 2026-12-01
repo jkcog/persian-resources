@@ -67,3 +67,10 @@ export const PERSIAN_NUMBERS = Array.from({ length: 101 }, (_, n) => ({
   n,
   ...wordFor(n),
 }));
+
+const PERSIAN_DIGITS = ['۰', '۱', '۲', '۳', '۴', '۵', '۶', '۷', '۸', '۹'];
+
+/** Renders an integer (or numeric string) using Persian-script digits, e.g. 1403 -> "۱۴۰۳". */
+export function toPersianDigits(value) {
+  return String(value).replace(/[0-9]/g, (d) => PERSIAN_DIGITS[Number(d)]);
+}

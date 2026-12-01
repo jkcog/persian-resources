@@ -10,30 +10,30 @@ learning tools. **[View the page](https://jkcog.github.io/persian-resources/)**.
 This is no longer just a links page — it's the hub tying the ecosystem
 together, with three pages:
 
-- **`/` — Your learning path.** An ordered sequence of cards guiding a
-  learner through the whole ecosystem: [Noghteh](https://github.com/jkcog/noghteh)
-  (read the alphabet) → [Benevis](https://github.com/jkcog/benevis) (write it
-  by hand and type it) → [Dastur](https://github.com/jkcog/dastur) (formal
-  grammar) → [Harf Bezan](https://github.com/jkcog/harf-bezan) (speak
-  colloquially) → [Finglish Subs](https://github.com/jkcog/finglish-subs)
-  (immerse via YouTube) → [Loghat](https://github.com/jkcog/loghat)
-  (dictionary, useful throughout). Each card shows a **real progress
-  readout** pulled from that app's own `localStorage`, since every
-  `jkcog.github.io/*` app shares one browser origin. It also embeds a live
-  dictionary quick-search powered directly by
+- **`/` — Your learning path.** Cards for the whole ecosystem —
+  [Harf Bezan](https://github.com/jkcog/harf-bezan) (speak colloquially),
+  [Noghteh](https://github.com/jkcog/noghteh) (read the alphabet),
+  [Benevis](https://github.com/jkcog/benevis) (write it by hand and type
+  it), [Dastur](https://github.com/jkcog/dastur) (formal grammar),
+  [Finglish Subs](https://github.com/jkcog/finglish-subs) (immerse via
+  YouTube), and [Loghat](https://github.com/jkcog/loghat) (dictionary) — in
+  no particular required order; the lede suggests Harf Bezan as a good
+  starting point if you mainly want to speak, but jump in anywhere. Each
+  card shows a **real progress readout** pulled from that app's own
+  `localStorage`, since every `jkcog.github.io/*` app shares one browser
+  origin. It also embeds a live dictionary quick-search powered directly by
   [persian-core](https://github.com/jkcog/persian-core)'s lexicon.
 - **`/calendar.html` — Numbers, dates & calendar.** Persian number names
   0–100, days of the week, phrases for talking about days and telling the
   time, and a Gregorian ↔ Solar Hijri (Jalaali) date converter, computed
   locally with no network call (see [`src/jalaali.js`](src/jalaali.js)).
-- **`/culture.html` — Culture & context.** Why the ecosystem teaches formal
-  (Dastur) and colloquial (Harf Bezan) Persian as two separate tracks,
-  tæ'arof etiquette basics, and the three major holidays (Nowruz, Yalda
-  Night, Chaharshanbe Suri), with trilingual (script / romanization /
-  English) example phrases throughout.
+  Jalaali dates render with Persian-script digits (`۱۴۰۳`), not Latin ones.
+- **`/about.html` — About.** Why the ecosystem teaches formal (Dastur) and
+  colloquial (Harf Bezan) Persian as two separate tracks, with a few
+  concrete example-phrase contrasts.
 
 ![Numbers, calendar converter and day/time vocabulary](screenshots/calendar.png)
-![Formal vs. colloquial register, tæ'arof, and the holidays](screenshots/culture.png)
+![Formal vs. colloquial register](screenshots/about.png)
 
 ## Reading other apps' progress
 
@@ -63,7 +63,7 @@ instead of showing progress.
 ## Tech
 
 Previously pure static HTML; now a minimal [Vite](https://vite.dev) build
-(multi-page: `index.html`, `calendar.html`, `culture.html`) so the dictionary
+(multi-page: `index.html`, `calendar.html`, `about.html`) so the dictionary
 search can import [`persian-core`](https://github.com/jkcog/persian-core)
 as a clean ESM module, same as `noghteh` and `harf-bezan` do. Still no
 framework, no CSS build step beyond Vite's own bundling, and the output is
