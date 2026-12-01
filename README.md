@@ -3,7 +3,7 @@
 The gateway site for a small ecosystem of free, browser-based Persian/Farsi
 learning tools. **[View the page](https://jkcog.github.io/persian-resources/)**.
 
-![Learning path and dictionary search](screenshots/hub.png)
+![Learning path](screenshots/hub.png)
 
 ## What's here
 
@@ -14,15 +14,17 @@ together, with three pages:
   [Harf Bezan](https://github.com/jkcog/harf-bezan) (speak colloquially),
   [Noghteh](https://github.com/jkcog/noghteh) (read the alphabet),
   [Benevis](https://github.com/jkcog/benevis) (write it by hand and type
-  it), [Dastur](https://github.com/jkcog/dastur) (formal grammar),
+  it), [Dastur](https://github.com/jkcog/dastur) (formal grammar), and
   [Finglish Subs](https://github.com/jkcog/finglish-subs) (immerse via
-  YouTube), and [Loghat](https://github.com/jkcog/loghat) (dictionary) — in
-  no particular required order; the lede suggests Harf Bezan as a good
-  starting point if you mainly want to speak, but jump in anywhere. Each
-  card shows a **real progress readout** pulled from that app's own
-  `localStorage`, since every `jkcog.github.io/*` app shares one browser
-  origin. It also embeds a live dictionary quick-search powered directly by
-  [persian-core](https://github.com/jkcog/persian-core)'s lexicon.
+  YouTube) — in no particular required order; the lede suggests Harf Bezan
+  as a good starting point if you mainly want to speak, but jump in
+  anywhere. Each card shows a **real progress readout** pulled from that
+  app's own `localStorage`, since every `jkcog.github.io/*` app shares one
+  browser origin.
+  ([Loghat](https://github.com/jkcog/loghat), a Persian↔English dictionary,
+  is left off this list for now — its formal/colloquial register tagging
+  isn't accurate enough yet to be useful. It'll come back once that's
+  sorted out.)
 - **`/calendar.html` — Numbers, dates & calendar.** Persian number names
   0–100, days of the week, phrases for talking about days and telling the
   time, and a Gregorian ↔ Solar Hijri (Jalaali) date converter, computed
@@ -37,8 +39,8 @@ together, with three pages:
 
 ## Reading other apps' progress
 
-`jkcog.github.io/noghteh/`, `/harf-bezan/`, `/loghat/`, `/dastur/`,
-`/benevis/` and `/persian-resources/` are all paths on the same origin
+`jkcog.github.io/noghteh/`, `/harf-bezan/`, `/dastur/`, `/benevis/` and
+`/persian-resources/` are all paths on the same origin
 (`jkcog.github.io`), so this page reads their progress directly from
 `localStorage` — no API, no iframe, no postMessage (see
 [`src/progress.js`](src/progress.js)):
@@ -49,10 +51,9 @@ together, with three pages:
 | harf-bezan | `hb_done` | `{ [lessonId]: { at, missed, total } }` | `<done>/6 lessons done` |
 | dastur | `dastur_progress` | `{ [topicId]: { attempted, correct, mastered } }` | `<mastered>/10 topics mastered` |
 | benevis | `benevis_progress` | `{ [itemId]: { attempts, bestScore, mastered } }` | `<mastered>/<attempted> items mastered` |
-| loghat | `loghat_favorites` | `[...]` | `<n> words saved` |
 
-`loghat`, `dastur` and `benevis` are private repos as of this writing, so
-they aren't live at `jkcog.github.io` yet and their keys are simply absent.
+`dastur` and `benevis` are private repos as of this writing, so they
+aren't live at `jkcog.github.io` yet and their keys are simply absent.
 Every reader in `src/progress.js` is wrapped so a missing key, malformed
 JSON, or `localStorage` being unavailable at all degrades to
 `{ available: false }` instead of throwing — the UI then shows a neutral
@@ -60,14 +61,18 @@ JSON, or `localStorage` being unavailable at all degrades to
 extension, not a web page, so its card links out to the Chrome Web Store
 instead of showing progress.
 
+(`src/progress.js` still has `getLoghatFavorites()`, unused for now since
+Loghat isn't on the learning path — left in place since it's small, tested,
+and ready to wire back in.)
+
 ## Tech
 
 Previously pure static HTML; now a minimal [Vite](https://vite.dev) build
-(multi-page: `index.html`, `calendar.html`, `about.html`) so the dictionary
-search can import [`persian-core`](https://github.com/jkcog/persian-core)
-as a clean ESM module, same as `noghteh` and `harf-bezan` do. Still no
-framework, no CSS build step beyond Vite's own bundling, and the output is
-plain static files deployable anywhere.
+(multi-page: `index.html`, `calendar.html`, `about.html`) so number/calendar
+code can import [`persian-core`](https://github.com/jkcog/persian-core) as a
+clean ESM module, same as `noghteh` and `harf-bezan` do. Still no framework,
+no CSS build step beyond Vite's own bundling, and the output is plain
+static files deployable anywhere.
 
 ```
 npm install
@@ -75,7 +80,7 @@ npm run dev      # local dev server
 npm run build    # outputs to dist/
 npm run preview  # serve the production build locally
 npm run lint
-npm run test:ci  # vitest — calendar conversion, progress readers, dictionary search
+npm run test:ci  # vitest — calendar conversion, progress readers
 ```
 
 ### Calendar conversion
@@ -105,6 +110,5 @@ a branch → Branch: `gh-pages` / `(root)`**.
 ## Credits
 
 [persian-core](https://github.com/jkcog/persian-core) is the shared,
-dependency-free lexicon and romanization library every app in this
-ecosystem depends on, including this page's own dictionary search. MIT
-licensed, like the rest of this ecosystem.
+dependency-free lexicon and romanization library several apps in this
+ecosystem depend on. MIT licensed, like the rest of this ecosystem.

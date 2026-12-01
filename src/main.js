@@ -1,11 +1,9 @@
 import './style.css';
-import { searchDictionary, dictionarySize } from './dictionary.js';
 import {
   getNoghtehProgress,
   getBenevisProgress,
   getDasturProgress,
   getHarfBezanProgress,
-  getLoghatFavorites,
 } from './progress.js';
 
 // ---------- learning path ----------
@@ -68,18 +66,6 @@ const PATH = [
     store: 'https://chromewebstore.google.com/detail/gbajokfmmefepepjkonnedafbdmbnemc',
     desc: 'Immerse: watch Persian YouTube with Finglish (Latin-letter) subtitles over the native captions. Tap any word for its meaning and save it to spaced-repetition flashcards.',
     isExtension: true,
-  },
-  {
-    fa: 'لغت',
-    name: 'Loghat',
-    kind: 'Web app',
-    live: 'https://jkcog.github.io/loghat/',
-    source: 'https://github.com/jkcog/loghat',
-    desc: 'Useful at every stage: a Persian↔English dictionary searchable by script, romanization or gloss, powered by the same persian-core lexicon as the quick search below.',
-    progress() {
-      const p = getLoghatFavorites();
-      return p.available ? { text: p.label, kind: 'store' } : { text: 'Reference tool — no progress to track', kind: 'none' };
-    },
   },
 ];
 
@@ -145,65 +131,4 @@ function renderPath() {
   PATH.forEach((app) => container.appendChild(renderPathCard(app)));
 }
 
-// ---------- dictionary search ----------
-
-function renderDictRow(entry) {
-  const row = document.createElement('div');
-  row.className = 'dict-row';
-
-  const fa = document.createElement('span');
-  fa.className = 'fa';
-  fa.textContent = entry.persian;
-  row.appendChild(fa);
-
-  const tr = document.createElement('span');
-  tr.className = 'tr';
-  tr.textContent = entry.canonical;
-  row.appendChild(tr);
-
-  const gloss = document.createElement('span');
-  gloss.className = 'gloss';
-  gloss.textContent = `— ${entry.gloss}`;
-  row.appendChild(gloss);
-
-  const reg = document.createElement('span');
-  reg.className = 'reg';
-  reg.textContent = entry.register;
-  row.appendChild(reg);
-
-  return row;
-}
-
-function initDictionarySearch() {
-  const form = document.getElementById('dict-form');
-  const input = document.getElementById('dict-q');
-  const results = document.getElementById('dict-results');
-  const hint = document.getElementById('dict-hint');
-  if (!form || !input || !results) return;
-
-  hint.textContent = `Type a Persian word, a romanization, or an English meaning — searching ${dictionarySize()} lexicon entries.`;
-
-  function runSearch() {
-    const q = input.value;
-    results.innerHTML = '';
-    if (!q.trim()) return;
-    const matches = searchDictionary(q, 6);
-    if (matches.length === 0) {
-      const empty = document.createElement('p');
-      empty.className = 'dict-empty';
-      empty.textContent = `No matches for "${q}". Try the full dictionary →`;
-      results.appendChild(empty);
-      return;
-    }
-    matches.forEach((entry) => results.appendChild(renderDictRow(entry)));
-  }
-
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    runSearch();
-  });
-  input.addEventListener('input', runSearch);
-}
-
 renderPath();
-initDictionarySearch();

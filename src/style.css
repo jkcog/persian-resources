@@ -62,29 +62,6 @@ section > p.lede{color:var(--ink);font-size:16.5px;max-width:62ch;margin:-6px 0 
 .source{font:14px/1 var(--sans);color:var(--dim);text-decoration:none}
 .source:hover{color:var(--accent-ink)}
 
-/* ---------- dictionary search ---------- */
-.dict-box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:22px 24px;box-shadow:var(--shadow)}
-.dict-box form{display:flex;gap:10px}
-.dict-box input[type="search"]{flex:1;font:16px/1.4 var(--serif);padding:11px 14px;
-  border:1px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink)}
-.dict-box input[type="search"]:focus{outline:2px solid var(--accent);outline-offset:1px}
-.dict-box button{font:600 14.5px/1 var(--sans);color:#fdfbf6;background:var(--accent);
-  border:1px solid var(--accent);border-radius:10px;padding:0 18px;cursor:pointer}
-.dict-box button:hover{background:var(--accent-ink)}
-.dict-hint{color:var(--dim);font-size:14px;margin-top:10px}
-.dict-results{margin-top:16px;display:flex;flex-direction:column;gap:2px}
-.dict-row{display:flex;align-items:baseline;gap:10px;padding:10px 4px;border-bottom:1px solid var(--line-soft);
-  flex-wrap:wrap}
-.dict-row:last-child{border-bottom:none}
-.dict-row .fa{font-size:19px}
-.dict-row .tr{color:var(--accent-ink);font-size:14.5px;font-family:var(--sans)}
-.dict-row .gloss{color:var(--ink);font-size:15px}
-.dict-row .reg{margin-left:auto;font:600 10.5px/1 var(--sans);text-transform:uppercase;
-  letter-spacing:.05em;color:var(--dim)}
-.dict-empty{color:var(--dim);padding:10px 4px}
-.dict-more{margin-top:14px;display:block;font:600 14.5px/1 var(--sans)}
-
 /* ---------- culture / numbers content ---------- */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
   padding:22px 24px 24px;margin-bottom:18px;box-shadow:var(--shadow)}
@@ -142,6 +119,5 @@ footer .links a:hover{color:var(--accent-ink)}
 @media (max-width:560px){
   header.hero h1{font-size:31px}
   .path-card{padding:20px 18px 22px 18px}
-  .dict-box form{flex-direction:column}
   .lib{padding:18px 20px}
 }
