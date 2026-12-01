@@ -3,104 +3,109 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Persian Resources</title>
-<meta name="description" content="Three small, free tools for learning to read, write and speak Persian.">
+<title>Persian Learning Center</title>
+<meta name="description" content="A gateway to five free Persian/Farsi learning apps — alphabet, writing, grammar, speaking and listening — plus a dictionary, calendar and culture notes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Noto+Naskh+Arabic:wght@400;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
 
-  <header>
-    <h1>Persian Resources</h1>
-    <p class="tag">Three small tools for learning to read, write and speak Persian. Each one is free, runs in the browser, and keeps your progress on your own device.</p>
+  <nav class="sitenav">
+    <a href="./" class="current">Learning path</a>
+    <a href="calendar.html">Numbers &amp; calendar</a>
+    <a href="culture.html">Culture &amp; context</a>
+  </nav>
+
+  <header class="hero">
+    <span class="eyebrow fa">یادگیری فارسی</span>
+    <h1>Persian Learning Center</h1>
+    <p class="tag">
+      One home for a small ecosystem of free, browser-based tools for learning Persian
+      (Farsi): reading the alphabet, writing it by hand, speaking casually, writing
+      formally, picking it up from YouTube, and looking words up. Each tool does one
+      thing well; this page is where they connect, and where your progress across all
+      of them shows up in one place. Everything runs client-side — your progress is
+      kept on your own device, never sent anywhere.
+    </p>
   </header>
 
-  <div class="project">
-    <a class="shot" href="https://jkcog.github.io/noghteh/">
-      <img src="screenshots/noghteh.jpg" width="800" height="600" alt="Noghteh screenshot: a letter skeleton with four diamond-shaped dots above it, waiting to be placed">
-    </a>
-    <div class="project-body">
-      <h2>نقطه Noghteh <span class="kind">Web app</span></h2>
-      <p class="desc">
-        Many Persian letters share the same base shape and differ only by the dots above or
-        below them. Noghteh shows you a word's letter skeletons and you place the right dots
-        on each one to spell it.
-      </p>
-      <ul>
-        <li>Click above or below a letter to add a dot, click again to remove it.</li>
-        <li>About 275 everyday words, grouped into categories that unlock as you master the last one.</li>
-        <li>Pronunciation audio for every word, and a hard mode that hides the transliteration.</li>
-      </ul>
-      <a class="cta" href="https://jkcog.github.io/noghteh/">Open Noghteh →</a>
-      <a class="source" href="https://github.com/jkcog/noghteh">Source</a>
+  <section id="path">
+    <h2>Your learning path</h2>
+    <p class="lede">
+      A suggested order, not a requirement — jump in anywhere. Reading comes before
+      writing, writing before casual speech, and the dictionary is useful at every
+      step.
+    </p>
+    <div class="path" id="path-cards">
+      <!-- populated by src/main.js so progress numbers can be read live from
+           each app's own localStorage; see noscript fallback below -->
     </div>
-  </div>
+    <noscript>
+      <p class="lede">
+        JavaScript is off, so progress can't be read. The apps themselves still work:
+        <a href="https://jkcog.github.io/noghteh/">Noghteh</a> ·
+        <a href="https://jkcog.github.io/benevis/">Benevis</a> ·
+        <a href="https://jkcog.github.io/dastur/">Dastur</a> ·
+        <a href="https://jkcog.github.io/harf-bezan/">Harf Bezan</a> ·
+        <a href="https://chromewebstore.google.com/detail/gbajokfmmefepepjkonnedafbdmbnemc">Finglish Subs</a> ·
+        <a href="https://jkcog.github.io/loghat/">Loghat</a>
+      </p>
+    </noscript>
+  </section>
 
-  <div class="project">
-    <a class="shot" href="https://jkcog.github.io/harf-bezan/">
-      <img src="screenshots/harf-bezan.jpg" width="800" height="600" alt="Harf Bezan screenshot: the Persian sentence mikhām broken into colour-coded pieces mi, khā, m, each labelled with its grammatical role">
-    </a>
-    <div class="project-body">
-      <h2>حرف بزن Harf Bezan <span class="kind">Web app</span></h2>
-      <p class="desc">
-        A course in colloquial Persian. Instead of memorising vocabulary lists, you build
-        sentences from a handful of recurring pieces, say them out loud, and check yourself
-        against the answer.
-      </p>
-      <ul>
-        <li>Each sentence is colour-coded by part: negative, prefix, stem, ending, so the grammar pattern shows up visually.</li>
-        <li>Six lessons covering wanting and going, all persons, present, past, questions and requests, and "must" / "need".</li>
-        <li>No build step, no account; your place and settings are saved in the browser.</li>
-      </ul>
-      <a class="cta" href="https://jkcog.github.io/harf-bezan/">Open Harf Bezan →</a>
-      <a class="source" href="https://github.com/jkcog/harf-bezan">Source</a>
+  <section id="dictionary">
+    <h2>Quick dictionary search</h2>
+    <p class="lede">
+      Powered directly by <a href="https://github.com/jkcog/persian-core">persian-core</a>'s
+      shared lexicon — search by Persian script, romanization, or English meaning.
+    </p>
+    <div class="dict-box">
+      <form id="dict-form" role="search">
+        <label for="dict-q" class="visually-hidden">Search the Persian dictionary</label>
+        <input id="dict-q" type="search" placeholder="آب, ketāb, water…" autocomplete="off">
+        <button type="submit">Search</button>
+      </form>
+      <p class="dict-hint" id="dict-hint">Type a Persian word, a romanization, or an English meaning.</p>
+      <div class="dict-results" id="dict-results"></div>
+      <a class="dict-more" href="https://jkcog.github.io/loghat/">See the full dictionary in Loghat →</a>
     </div>
-  </div>
-
-  <div class="project">
-    <a class="shot" href="https://jkcog.github.io/finglish-subs/">
-      <img src="screenshots/finglish-subs.png" width="1353" height="855" alt="Finglish Subs screenshot: Finglish subtitles shown over a YouTube video, above the native captions">
-    </a>
-    <div class="project-body">
-      <h2>Finglish Subs <span class="kind">Chrome extension</span></h2>
-      <p class="desc">
-        A browser extension that shows Persian YouTube subtitles transliterated into
-        Finglish (Persian words in Latin letters), so you can follow along before you can
-        read the script.
-      </p>
-      <ul>
-        <li>Tap any word in the subtitles for its English meaning; the video pauses while you look.</li>
-        <li>Save words to a practice list and review them with spaced-repetition flashcards.</li>
-        <li>Works offline. Online dictionary lookup is optional and off by default.</li>
-      </ul>
-      <a class="cta" href="https://jkcog.github.io/finglish-subs/">Open Finglish Subs →</a>
-      <a class="source" href="https://github.com/jkcog/finglish-subs">Source</a>
-    </div>
-  </div>
+  </section>
 
   <div class="under-hood">
     <h3>Under the hood</h3>
     <div class="lib">
       <h2>persian-core</h2>
       <p>
-        The three tools above share one library for transliteration and vocabulary, rather
-        than each keeping their own copy. It converts between Persian script, macron
-        transliteration (<code>khāneh</code>) and plain ASCII (<code>khaneh</code>) by aligning
-        sounds instead of guessing word by word, and holds the 615-entry lexicon they all look
-        words up in. Zero runtime dependencies, not published to npm: it's source to read,
-        build, or borrow from directly.
+        Every app here — including this page's own search box above — shares one
+        library for transliteration and vocabulary instead of each keeping its own
+        copy. It converts between Persian script, macron transliteration
+        (<code>khāneh</code>) and plain ASCII (<code>khaneh</code>) by aligning sounds
+        rather than guessing word by word, and holds the 615-entry lexicon they all
+        look words up in. Zero runtime dependencies, not published to npm: it's source
+        to read, build, or borrow from directly.
       </p>
       <a class="source" href="https://github.com/jkcog/persian-core">View persian-core on GitHub →</a>
     </div>
   </div>
 
   <footer>
-    Built by <a href="https://github.com/jkcog">jkcog</a>. Source for this page: <a href="https://github.com/jkcog/persian-resources">github.com/jkcog/persian-resources</a>
+    <div class="links">
+      <a href="https://github.com/jkcog/noghteh">noghteh</a>
+      <a href="https://github.com/jkcog/benevis">benevis</a>
+      <a href="https://github.com/jkcog/dastur">dastur</a>
+      <a href="https://github.com/jkcog/harf-bezan">harf-bezan</a>
+      <a href="https://github.com/jkcog/finglish-subs">finglish-subs</a>
+      <a href="https://github.com/jkcog/loghat">loghat</a>
+      <a href="https://github.com/jkcog/persian-core">persian-core</a>
+    </div>
+    Built by <a href="https://github.com/jkcog">jkcog</a>. Source for this page:
+    <a href="https://github.com/jkcog/persian-resources">github.com/jkcog/persian-resources</a>.
+    MIT licensed.
   </footer>
 
 </div>
+<script type="module" src="/src/main.js"></script>
 </body>
 </html>
