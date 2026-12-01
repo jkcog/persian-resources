@@ -15,7 +15,7 @@ const PATH = [
     kind: 'Web app',
     live: 'https://jkcog.github.io/harf-bezan/',
     source: 'https://github.com/jkcog/harf-bezan',
-    desc: 'A good place to start if you just want to speak. Colloquial Persian drops and contracts sounds that formal grammar doesn\'t — six lessons build spoken sentences from recurring pieces instead of vocabulary lists.',
+    desc: 'A good place to start if you just want to speak. Colloquial Persian drops and contracts sounds that formal grammar doesn\'t. Lessons build spoken sentences from recurring pieces instead of vocabulary lists.',
     progress() {
       const p = getHarfBezanProgress();
       return p.available ? { text: p.label, kind: 'good' } : { text: 'Not started yet', kind: 'none' };
@@ -27,7 +27,7 @@ const PATH = [
     kind: 'Web app',
     live: 'https://jkcog.github.io/noghteh/',
     source: 'https://github.com/jkcog/noghteh',
-    desc: 'Learn to read the alphabet. Persian letters share base shapes and differ only by their dots — Noghteh shows a word\'s letter skeletons and you place the right dots on each one, across ~276 everyday words and all four contextual letter forms.',
+    desc: 'Learn to read the alphabet. Persian letters share base shapes and differ only by their dots. Noghteh shows a word\'s letter skeletons and you place the right dots on each one, across ~276 everyday words and all four contextual letter forms.',
     progress() {
       const p = getNoghtehProgress();
       return p.available ? { text: p.label, kind: 'good' } : { text: 'Not started yet', kind: 'none' };
@@ -39,7 +39,7 @@ const PATH = [
     kind: 'Web app',
     live: 'https://jkcog.github.io/benevis/',
     source: 'https://github.com/jkcog/benevis',
-    desc: 'Learn to produce the script: practice handwriting and typing. Benevis is the production complement to Noghteh\'s recognition — joining letters by hand and on the keyboard until it\'s automatic.',
+    desc: 'Learn to produce the script: practice handwriting and typing. Join letters by hand and on the keyboard until it\'s automatic.',
     progress() {
       const p = getBenevisProgress();
       return p.available ? { text: p.label, kind: 'good' } : { text: 'Not started yet', kind: 'none' };
@@ -51,7 +51,7 @@ const PATH = [
     kind: 'Web app',
     live: 'https://jkcog.github.io/dastur/',
     source: 'https://github.com/jkcog/dastur',
-    desc: 'Learn the formal, written grammar: ezāfe, conjugation tables, negation, comparatives. This is the register you\'ll read in books, news and signs — the formal counterpart to Harf Bezan\'s colloquial focus.',
+    desc: 'Learn the formal, written grammar: ezāfe, conjugation tables, negation, comparatives. This is the register you\'ll read in books, news and signs.',
     progress() {
       const p = getDasturProgress();
       return p.available ? { text: p.label, kind: 'good' } : { text: 'Not started yet', kind: 'none' };
@@ -64,7 +64,7 @@ const PATH = [
     live: 'https://jkcog.github.io/finglish-subs/',
     source: 'https://github.com/jkcog/finglish-subs',
     store: 'https://chromewebstore.google.com/detail/gbajokfmmefepepjkonnedafbdmbnemc',
-    desc: 'Immerse: watch Persian YouTube with Finglish (Latin-letter) subtitles over the native captions. Tap any word for its meaning and save it to spaced-repetition flashcards.',
+    desc: 'Watch Persian YouTube with Finglish (Latin-letter) subtitles over the native captions. Tap any word for its meaning and save it to spaced-repetition flashcards.',
     isExtension: true,
   },
 ];
