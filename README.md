@@ -1,4 +1,4 @@
-# persian-resources — Persian Learning Center
+# persian-resources
 
 The gateway site for a small ecosystem of free, browser-based Persian/Farsi
 learning tools. **[View the page](https://jkcog.github.io/persian-resources/)**.
