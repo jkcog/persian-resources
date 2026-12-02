@@ -11,6 +11,7 @@ import {
 const PATH = [
   {
     fa: 'حرف بزن',
+    seal: 'ح',
     name: 'Harf Bezan',
     kind: 'Web app',
     live: 'https://jkcog.github.io/harf-bezan/',
@@ -23,6 +24,7 @@ const PATH = [
   },
   {
     fa: 'نقطه',
+    seal: 'ن',
     name: 'Noghteh',
     kind: 'Web app',
     live: 'https://jkcog.github.io/noghteh/',
@@ -35,6 +37,7 @@ const PATH = [
   },
   {
     fa: 'بنویس',
+    seal: 'ب',
     name: 'Benevis',
     kind: 'Web app',
     live: 'https://jkcog.github.io/benevis/',
@@ -47,6 +50,7 @@ const PATH = [
   },
   {
     fa: 'دستور',
+    seal: 'د',
     name: 'Dastur',
     kind: 'Web app',
     live: 'https://jkcog.github.io/dastur/',
@@ -59,6 +63,7 @@ const PATH = [
   },
   {
     fa: null,
+    seal: 'ف',
     name: 'Finglish Subs',
     kind: 'Chrome extension',
     live: 'https://jkcog.github.io/finglish-subs/',
@@ -72,6 +77,12 @@ const PATH = [
 function renderPathCard(app) {
   const el = document.createElement('div');
   el.className = 'path-card';
+
+  const seal = document.createElement('span');
+  seal.className = 'seal fa';
+  seal.setAttribute('aria-hidden', 'true');
+  seal.textContent = app.seal;
+  el.appendChild(seal);
 
   const title = document.createElement('h3');
   if (app.fa) {
