@@ -11,34 +11,33 @@ function fromLexicon(persian, fallback) {
   return fallback;
 }
 
-// The Iranian week runs Saturday -> Friday, with Friday as the weekend day.
+// The Iranian week runs from Saturday to Friday, which is the day off.
 export const WEEKDAYS = [
   fromLexicon('شنبه', { fa: 'شنبه', tr: 'shanbeh', en: 'Saturday' }),
   fromLexicon('یکشنبه', { fa: 'یکشنبه', tr: 'yekshanbeh', en: 'Sunday' }),
   fromLexicon('دوشنبه', { fa: 'دوشنبه', tr: 'doshanbeh', en: 'Monday' }),
-  { fa: 'سه‌شنبه', tr: 'seshanbeh', en: 'Tuesday' }, // not yet in persian-core's seed lexicon
+  { fa: 'سه‌شنبه', tr: 'sehshanbeh', en: 'Tuesday' }, // not in persian-core yet
   fromLexicon('چهارشنبه', { fa: 'چهارشنبه', tr: 'chahārshanbeh', en: 'Wednesday' }),
   fromLexicon('پنجشنبه', { fa: 'پنجشنبه', tr: 'panjshanbeh', en: 'Thursday' }),
-  fromLexicon('جمعه', { fa: 'جمعه', tr: "jom'eh", en: 'Friday (weekend)' }),
+  fromLexicon('جمعه', { fa: 'جمعه', tr: "jom'eh", en: 'Friday' }),
 ];
 
 export const RELATIVE_DAYS = [
-  fromLexicon('دیروز', { fa: 'دیروز', tr: 'dīrūz', en: 'yesterday' }),
-  fromLexicon('امروز', { fa: 'امروز', tr: 'emrūz', en: 'today' }),
-  fromLexicon('فردا', { fa: 'فردا', tr: 'fardā', en: 'tomorrow' }),
-  fromLexicon('دیشب', { fa: 'دیشب', tr: 'dīshab', en: 'last night' }),
-  fromLexicon('امشب', { fa: 'امشب', tr: 'emshab', en: 'tonight' }),
-  fromLexicon('صبح', { fa: 'صبح', tr: 'sobh', en: 'morning' }),
-  fromLexicon('شب', { fa: 'شب', tr: 'shab', en: 'night / evening' }),
+  { fa: 'دیروز', tr: 'dīrūz', en: 'yesterday' },
+  { fa: 'امروز', tr: 'emrūz', en: 'today' },
+  { fa: 'فردا', tr: 'fardā', en: 'tomorrow' },
+  { fa: 'دیشب', tr: 'dīshab', en: 'last night' },
+  { fa: 'امشب', tr: 'emshab', en: 'tonight' },
+  { fa: 'صبح', tr: 'sobh', en: 'morning' },
+  { fa: 'شب', tr: 'shab', en: 'night, evening' },
 ];
 
-// Clock time isn't in the seed lexicon (it's phrase-level, not word-level),
-// so these are written directly in the same macron scheme.
+// How people say the time out loud.
 export const TIME_PHRASES = [
-  { fa: 'ساعت چند است؟', tr: "sā'at chand ast?", en: 'What time is it? (formal)' },
-  { fa: 'ساعت چنده؟', tr: "sā'at chande?", en: 'What time is it? (colloquial)' },
-  { fa: 'ساعت سه است.', tr: "sā'at se ast.", en: "It's three o'clock. (formal)" },
-  { fa: 'ساعت سه‌ونیمه.', tr: "sā'at se-o-nīmeh.", en: "It's half past three. (colloquial)" },
-  { fa: 'ربع به چهار', tr: "rob' be chahār", en: 'quarter to four' },
-  { fa: 'ده دقیقه گذشته از پنج', tr: 'dah daqīqeh gozashteh az panj', en: 'ten past five' },
+  { fa: 'ساعت چنده؟', tr: "sā'at chandeh?", en: 'What time is it?' },
+  { fa: 'ساعت سه‌ست', tr: "sā'at sehst", en: 'It’s three o’clock' },
+  { fa: 'سه و نیم', tr: 'seh o nīm', en: 'half past three' },
+  { fa: 'سه و ربع', tr: "seh o rob'", en: 'quarter past three' },
+  { fa: 'یه ربع به چهار', tr: "yeh rob' beh chahār", en: 'quarter to four' },
+  { fa: 'پنج و ده دقیقه', tr: 'panj o dah daghīgheh', en: 'ten past five' },
 ];

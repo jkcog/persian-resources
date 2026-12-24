@@ -3,105 +3,70 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Numbers, dates &amp; calendar — Persian Learning Center</title>
-<meta name="description" content="Persian number names 0–100, day and time vocabulary, and a Gregorian ↔ Solar Hijri calendar date converter.">
+<title>Persian numbers, days and dates</title>
+<meta name="description" content="Count to a hundred in Persian, say the days and the time, and turn any date into the Iranian calendar.">
+<meta property="og:title" content="Persian numbers, days and dates">
+<meta property="og:description" content="Count to a hundred in Persian, say the days and the time, and turn any date into the Iranian calendar.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jkcog.github.io/persian-resources/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Noto+Nastaliq+Urdu:wght@500;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/vazirmatn-900.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-<div class="topband"></div>
-<div class="wrap">
+<p class="top wrap"><a href="./">learn persian</a> / numbers and dates</p>
 
-  <nav class="sitenav">
-    <a href="./">Learning path</a>
-    <a href="calendar.html" class="current">Numbers &amp; calendar</a>
-    <a href="about.html">About</a>
-  </nav>
+<main class="wrap">
+  <h1>Numbers and dates</h1>
+  <section id="today" class="today"></section>
 
-  <header class="hero">
-    <div class="heading-row">
-      <h1>Numbers, dates &amp; calendar</h1>
-      <span class="eyebrow fa">اعداد و تاریخ</span>
+  <section>
+    <h2>Count to a hundred</h2>
+    <p>Type a number, or pick one.</p>
+    <div class="number">
+      <input type="number" id="n" min="0" max="100" value="21" aria-label="A number from 0 to 100">
+      <div id="number"></div>
     </div>
-    <svg class="brush" viewBox="0 0 190 14" aria-hidden="true"><path d="M2 9 C 34 2, 78 13, 122 6 S 172 1, 188 8" stroke="#1f6168" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-    <p class="tag">
-      Persian counting, the days of the week, how to ask and tell the time, and a
-      working converter between the Gregorian calendar and the Solar Hijri (Jalaali)
-      calendar Iran and Afghanistan use.
-    </p>
-  </header>
-
-  <section id="numbers">
-    <h2>Numbers 0–100</h2>
-    <p class="lede">
-      Compound numbers (21–99, except multiples of ten) join the tens word and the
-      ones word with <span class="fa">و</span> ("and") <em>-o-</em> e.g. 21 is <span class="fa">بیست و یک</span>, <em>bīst-o-yek</em>.
-    </p>
-    <div class="num-grid" id="num-grid"></div>
+    <p class="quiet">Learn 1 to 20 and the tens. After that you join them with -o-, which means “and”: bīst-o-yek is twenty and one.</p>
+    <ol id="num-grid" class="num-grid"></ol>
   </section>
 
-  <section id="days">
-    <h2>Days of the week</h2>
-    <p class="lede">
-      The week runs Saturday through Friday, with Friday as the weekend day.
-    </p>
-    <div class="card" id="weekdays"></div>
-  </section>
-
-  <section id="telling-time">
-    <h2>Talking about days &amp; time</h2>
-    <div class="card" id="relative-days"></div>
-    <div class="card" id="time-phrases"></div>
-  </section>
+  <section><h2>Days of the week</h2><p class="quiet">The week starts on Saturday, and Friday is the day off.</p><ul class="says" id="weekdays"></ul></section>
+  <section><h2>Yesterday, today, tomorrow</h2><ul class="says" id="relative-days"></ul></section>
+  <section><h2>Telling the time</h2><ul class="says" id="time-phrases"></ul></section>
 
   <section id="converter">
-    <h2>Calendar converter</h2>
-    <p class="lede">
-      Converts between the Gregorian calendar and the Solar Hijri (Jalaali) calendar
-      used in Iran and Afghanistan.
-    </p>
-    <div class="card">
-      <div class="converter">
-        <div class="conv-col">
-          <h3>Gregorian → Jalaali</h3>
-          <div class="fields">
-            <input type="number" id="g-y" aria-label="Gregorian year" value="2026" min="1" max="3000">
-            <select id="g-m" aria-label="Gregorian month"></select>
-            <span class="row-break" aria-hidden="true"></span>
-            <input type="number" id="g-d" aria-label="Gregorian day" value="30" min="1" max="31">
-          </div>
-          <div class="conv-result" id="g-result"></div>
+    <h2>Turn a date into the Iranian calendar</h2>
+    <p class="quiet">Iran and Afghanistan count years from 622, and each year begins on the first day of spring.</p>
+    <div class="converter">
+      <fieldset>
+        <legend>From our calendar</legend>
+        <div class="fields">
+          <input type="number" id="g-d" aria-label="Day" min="1" max="31">
+          <select id="g-m" aria-label="Month"></select>
+          <input type="number" id="g-y" aria-label="Year" min="1" max="3000">
         </div>
-        <div class="conv-col">
-          <h3>Jalaali → Gregorian</h3>
-          <div class="fields">
-            <input type="number" id="j-y" aria-label="Jalaali year" value="1405" min="1" max="3000">
-            <select id="j-m" aria-label="Jalaali month"></select>
-            <span class="row-break" aria-hidden="true"></span>
-            <input type="number" id="j-d" aria-label="Jalaali day" value="9" min="1" max="31">
-          </div>
-          <div class="conv-result" id="j-result"></div>
+        <div class="conv-result" id="g-result" role="status"></div>
+      </fieldset>
+      <fieldset>
+        <legend>From the Iranian calendar</legend>
+        <div class="fields">
+          <input type="number" id="j-d" aria-label="Iranian day" min="1" max="31">
+          <select id="j-m" aria-label="Iranian month"></select>
+          <input type="number" id="j-y" aria-label="Iranian year" min="1" max="3000">
         </div>
-      </div>
+        <div class="conv-result" id="j-result" role="status"></div>
+      </fieldset>
     </div>
   </section>
-
-  <footer>
-    <div class="links">
-      <a href="https://github.com/jkcog/noghteh">noghteh</a>
-      <a href="https://github.com/jkcog/benevis">benevis</a>
-      <a href="https://github.com/jkcog/dastur">dastur</a>
-      <a href="https://github.com/jkcog/harf-bezan">harf-bezan</a>
-      <a href="https://github.com/jkcog/finglish-subs">finglish-subs</a>
-      <a href="https://github.com/jkcog/persian-core">persian-core</a>
-    </div>
-    Built by <a href="https://github.com/jkcog">jkcog</a>. Source for this page:
-    <a href="https://github.com/jkcog/persian-resources">github.com/jkcog/persian-resources</a>.
-  </footer>
-
-</div>
+</main>
+<footer class="wrap">
+  <a href="words.html">Words</a>
+  <a href="sounds.html">Sounds</a>
+  <a href="calendar.html">Numbers and dates</a>
+  <a href="about.html">Spoken and written</a>
+  <a href="https://github.com/jkcog/persian-resources">Source code</a>
+</footer>
 <script type="module" src="/src/calendar-page.js"></script>
 </body>
 </html>

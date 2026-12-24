@@ -1,4 +1,6 @@
+import './look.css';
 import './style.css';
+import { fa, listenForSay, sayButton } from './say.js';
 import { PERSIAN_NUMBERS, toPersianDigits } from './numbers.js';
 import { WEEKDAYS, RELATIVE_DAYS, TIME_PHRASES } from './dateVocab.js';
 import { toJalaali, toGregorian, JALAALI_MONTH_NAMES, jalaaliMonthLength } from './jalaali.js';
@@ -8,29 +10,37 @@ const GREGORIAN_MONTHS = [
   'July', 'August', 'September', 'October', 'November', 'December',
 ];
 
-function renderNumberGrid() {
-  const grid = document.getElementById('num-grid');
-  if (!grid) return;
-  PERSIAN_NUMBERS.forEach(({ n, fa, tr }) => {
-    const cell = document.createElement('div');
-    cell.className = 'num-cell';
-    cell.innerHTML = `<span class="n">${n}</span><span class="fa">${fa}</span><span class="tr">${tr}</span>`;
-    grid.appendChild(cell);
-  });
+const numberCell = ({ n, fa: persian, tr }) => `${fa(persian)}${sayButton(tr)}<span class="quiet">${toPersianDigits(n)}</span>`;
+
+function renderNumbers() {
+  const picked = document.getElementById('number');
+  const input = document.getElementById('n');
+  const show = () => {
+    const found = PERSIAN_NUMBERS[input.valueAsNumber];
+    picked.innerHTML = found ? numberCell(found) : '<p class="quiet">Pick a whole number from 0 to 100.</p>';
+  };
+  input.addEventListener('input', show);
+  show();
+  document.getElementById('num-grid').innerHTML = PERSIAN_NUMBERS
+    .filter(({ n }) => n > 0 && (n <= 20 || n % 10 === 0))
+    .map((x) => `<li><b>${x.n}</b>${numberCell(x)}</li>`).join('');
 }
 
-function renderPhraseList(containerId, heading, items) {
-  const container = document.getElementById(containerId);
-  if (!container) return;
-  const h = document.createElement('h2');
-  h.textContent = heading;
-  container.appendChild(h);
-  items.forEach(({ fa, tr, en }) => {
-    const row = document.createElement('div');
-    row.className = 'phrase';
-    row.innerHTML = `<span class="fa">${fa}</span><span class="tr">${tr}</span><span class="en">${en}</span>`;
-    container.appendChild(row);
-  });
+function renderSays(id, items) {
+  document.getElementById(id).innerHTML = items
+    .map(({ fa: persian, tr, en }) => `<li><span class="about"><strong>${sayButton(tr)}</strong><span>${en}</span></span>${fa(persian)}</li>`)
+    .join('');
+}
+
+const now = new Date();
+const today = toJalaali(now.getFullYear(), now.getMonth() + 1, now.getDate());
+
+function renderToday() {
+  const month = JALAALI_MONTH_NAMES[today.jm - 1];
+  document.getElementById('today').innerHTML = `
+    <p class="quiet">In Iran, today is</p>
+    ${fa(`${toPersianDigits(today.jd)} ${month.fa} ${toPersianDigits(today.jy)}`)}
+    <p>${today.jd} ${month.romanized} ${today.jy}</p>`;
 }
 
 function populateMonthSelect(select, months, oneIndexed) {
@@ -54,9 +64,13 @@ function initConverter() {
   if (!gY || !jY) return;
 
   populateMonthSelect(gM, GREGORIAN_MONTHS, true);
-  gM.value = 11; // November, to match the default day/year below
+  gD.value = now.getDate();
+  gM.value = now.getMonth() + 1;
+  gY.value = now.getFullYear();
   populateMonthSelect(jM, JALAALI_MONTH_NAMES.map((m) => `${m.romanized} (${m.fa})`), true);
-  jM.value = 9; // Azar, to match the default day/year below (today's reference date)
+  jD.value = today.jd;
+  jM.value = today.jm;
+  jY.value = today.jy;
 
   function showError(el, message) {
     el.innerHTML = `<p class="conv-error">${message}</p>`;
@@ -72,9 +86,9 @@ function initConverter() {
       const month = JALAALI_MONTH_NAMES[jm - 1];
       const faDay = toPersianDigits(jd);
       const faYear = toPersianDigits(jy);
-      gResult.innerHTML = `${jd} ${month.romanized} ${jy} — <span class="fa" dir="rtl">${faDay} ${month.fa} ${faYear}</span>`;
+      gResult.innerHTML = `${fa(`${faDay} ${month.fa} ${faYear}`)}<span>${jd} ${month.romanized} ${jy}</span>`;
     } catch {
-      showError(gResult, 'That date is outside the range this converter supports.');
+      showError(gResult, 'That date is too far away for this to work out.');
     }
   }
 
@@ -92,7 +106,7 @@ function initConverter() {
       const { gy, gm, gd } = toGregorian(jy, jm, jd);
       jResult.textContent = `${gd} ${GREGORIAN_MONTHS[gm - 1]} ${gy}`;
     } catch {
-      showError(jResult, 'That date is outside the range this converter supports.');
+      showError(jResult, 'That date is too far away for this to work out.');
     }
   }
 
@@ -103,8 +117,10 @@ function initConverter() {
   updateFromJalaali();
 }
 
-renderNumberGrid();
-renderPhraseList('weekdays', 'Days of the week', WEEKDAYS);
-renderPhraseList('relative-days', 'Today, tomorrow, yesterday…', RELATIVE_DAYS);
-renderPhraseList('time-phrases', 'Telling the time', TIME_PHRASES);
+renderToday();
+renderNumbers();
+renderSays('weekdays', WEEKDAYS);
+renderSays('relative-days', RELATIVE_DAYS);
+renderSays('time-phrases', TIME_PHRASES);
 initConverter();
+listenForSay();
