@@ -20,7 +20,7 @@ const STEPS = [
     name: 'Noghteh',
     url: 'https://jkcog.github.io/noghteh/',
     about: 'Many Persian letters are the same shape with different dots. Place the dots yourself and the alphabet stops being a blur.',
-    art: `<button type="button" id="dots" class="art fa" lang="fa" dir="rtl" aria-label="Put the dots on">${dotless}</button><p class="quiet" id="dots-note">The same sentence without its dots. Tap to put them back.</p>`,
+    art: `<button type="button" id="dots" class="art fa" lang="fa" dir="rtl" aria-describedby="dots-note">${dotless}</button><p class="quiet" id="dots-note">The same sentence without its dots. Tap to put them back.</p>`,
     done: now.noghteh,
   },
   {
@@ -63,7 +63,6 @@ const dots = document.getElementById('dots');
 dots.addEventListener('click', () => {
   const on = dots.textContent === plain;
   dots.textContent = on ? dotless : plain;
-  dots.setAttribute('aria-label', on ? 'Put the dots on' : 'Take the dots off');
   document.getElementById('dots-note').textContent = on
     ? 'The same sentence without its dots. Tap to put them back.'
     : 'Now it says something.';
