@@ -3,97 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>About — Persian Learning Center</title>
-<meta name="description" content="Why this ecosystem teaches Persian's formal and colloquial registers as two separate tracks.">
+<title>Spoken and written Persian</title>
+<meta name="description" content="Persian is said one way and written another. What changes, and which tool here teaches which.">
+<meta property="og:title" content="Spoken and written Persian">
+<meta property="og:description" content="Persian is said one way and written another. What changes, and which tool here teaches which.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jkcog.github.io/persian-resources/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Noto+Nastaliq+Urdu:wght@500;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/vazirmatn-900.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-<div class="topband"></div>
-<div class="wrap">
+<nav class="top wrap" aria-label="Where you are"><a href="./">learn persian</a> / spoken and written</nav>
 
-  <nav class="sitenav">
-    <a href="./">Learning path</a>
-    <a href="calendar.html">Numbers &amp; calendar</a>
-    <a href="about.html" class="current">About</a>
-  </nav>
-
-  <header class="hero">
-    <div class="heading-row">
-      <h1>About</h1>
-      <span class="eyebrow fa">درباره</span>
-    </div>
-    <svg class="brush" viewBox="0 0 190 14" aria-hidden="true"><path d="M2 9 C 34 2, 78 13, 122 6 S 172 1, 188 8" stroke="#1f6168" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-    <p class="tag">
-      A short note on how this ecosystem is put together, and why Persian's formal
-      and colloquial registers are taught as two separate things rather than one.
-    </p>
-  </header>
-
-  <section id="registers">
-    <h2>Formal vs. colloquial</h2>
-    <div class="card">
-      <p>
-        Persian has a real diglossia: a written/formal register (<span class="fa">فارسی
-        رسمی</span>, <em>fārsī-ye rasmī</em>) used in books, news, official speech and
-        most writing, and a colloquial spoken register (<span class="fa">فارسی
-        محاوره‌ای</span>, <em>fārsī-ye mohāvereh'ī</em>) that almost everyone actually
-        speaks at home, with friends, in markets and on the street. They share the
-        same grammar core but diverge in pronunciation, contraction and a handful of
-        verb endings — enough that a learner who only knows one can be caught off
-        guard by the other.
-      </p>
-      <p>
-        That's why these tools teach them as two separate things rather than one
-        blended "Persian" track:
-        <a href="https://jkcog.github.io/dastur/">Dastur</a> (<span class="fa">دستور</span>,
-        "grammar") drills the formal written register — the one you need to read a
-        newspaper, fill out a form, or write an email — while
-        <a href="https://jkcog.github.io/harf-bezan/">Harf Bezan</a>
-        (<span class="fa">حرف بزن</span>, "speak up") drills the colloquial register,
-        the one you need to actually have a conversation. A few concrete differences:
-      </p>
-      <div class="phrase">
-        <span class="fa">می‌خواهم</span><span class="tr">mīkhāham</span>
-        <span class="en">formal "I want" — full, uncontracted ending</span>
-      </div>
-      <div class="phrase">
-        <span class="fa">می‌خوام</span><span class="tr">mīkhām</span>
-        <span class="en">colloquial "I want" — the -ah- contracts to -ā-</span>
-      </div>
-      <div class="phrase">
-        <span class="fa">نیستم</span><span class="tr">nīstam</span>
-        <span class="en">formal "I am not"</span>
-      </div>
-      <div class="phrase">
-        <span class="fa">نیستم / نیسم</span><span class="tr">nīstam / nīsam</span>
-        <span class="en">colloquial "I am not" — the -st- can drop entirely</span>
-      </div>
-      <p>
-        Neither register is "more correct." Formal Persian is what you'll read;
-        colloquial Persian is what you'll hear and need to speak. Most learning
-        materials teach only the formal register and leave people unable to follow a
-        real conversation — these tools deliberately cover both.
-      </p>
-    </div>
+<main class="wrap">
+  <h1>Persian is said one way and written another</h1>
+  <p class="lead">The Persian in books and on the news is not what people say to each other. The grammar is shared, but common words shrink and some vowels move. Most courses teach the written kind, then leave you lost in a conversation.</p>
+  <ul id="pairs" class="pairs"></ul>
+  <section>
+    <h2>Which one to learn</h2>
+    <p>Start with the spoken one. You can use it today, and once you know it the written form is a handful of regular changes.</p>
+    <ul class="links">
+      <li><a href="https://jkcog.github.io/harf-bezan/"><strong>Harf Bezan teaches the spoken one</strong><span>So do the subtitles in Finglish Subs.</span></a></li>
+      <li><a href="https://jkcog.github.io/dastur/"><strong>Dastur teaches the written one</strong><span>Each topic ends with how people really say it.</span></a></li>
+    </ul>
   </section>
-
-  <footer>
-    <div class="links">
-      <a href="https://github.com/jkcog/noghteh">noghteh</a>
-      <a href="https://github.com/jkcog/benevis">benevis</a>
-      <a href="https://github.com/jkcog/dastur">dastur</a>
-      <a href="https://github.com/jkcog/harf-bezan">harf-bezan</a>
-      <a href="https://github.com/jkcog/finglish-subs">finglish-subs</a>
-      <a href="https://github.com/jkcog/persian-core">persian-core</a>
-    </div>
-    Built by <a href="https://github.com/jkcog">jkcog</a>. Source for this page:
-    <a href="https://github.com/jkcog/persian-resources">github.com/jkcog/persian-resources</a>.
-  </footer>
-
-</div>
+  <section>
+    <h2>One spelling</h2>
+    <p>All the tools take their words and their Latin spelling from one list, <a href="https://github.com/jkcog/persian-core">persian-core</a>. If you see a word in one place, it looks the same in the others.</p>
+  </section>
+</main>
+<footer class="wrap">
+  <a href="words.html">Words</a>
+  <a href="sounds.html">Sounds</a>
+  <a href="calendar.html">Numbers and dates</a>
+  <a href="about.html">Spoken and written</a>
+  <a href="https://github.com/jkcog/persian-resources">Source code</a>
+</footer>
 <script type="module" src="/src/about-page.js"></script>
 </body>
 </html>

@@ -1,9 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'node:path';
 
-// Static, mostly zero-build site. Vite's only job here is to give the
-// dictionary search a clean ESM import of persian-core and to bundle three
-// small vanilla-JS entry scripts; there is no framework and no JSX.
+// A static site of five plain pages. Vite bundles persian-core into them.
 export default defineConfig({
   base: '/persian-resources/',
   build: {
@@ -12,6 +10,8 @@ export default defineConfig({
         main: resolve(__dirname, 'index.html'),
         calendar: resolve(__dirname, 'calendar.html'),
         about: resolve(__dirname, 'about.html'),
+        words: resolve(__dirname, 'words.html'),
+        sounds: resolve(__dirname, 'sounds.html'),
       },
     },
   },

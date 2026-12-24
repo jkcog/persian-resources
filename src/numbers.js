@@ -9,7 +9,7 @@ const ONES = [
   { fa: 'صفر', tr: 'sefr', en: 'zero' },
   { fa: 'یک', tr: 'yek', en: 'one' },
   { fa: 'دو', tr: 'do', en: 'two' },
-  { fa: 'سه', tr: 'se', en: 'three' },
+  { fa: 'سه', tr: 'seh', en: 'three' },
   { fa: 'چهار', tr: 'chahār', en: 'four' },
   { fa: 'پنج', tr: 'panj', en: 'five' },
   { fa: 'شش', tr: 'shesh', en: 'six' },

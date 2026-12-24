@@ -3,86 +3,62 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Persian Learning Center</title>
-<meta name="description" content="A gateway to five free Persian/Farsi learning apps — alphabet, writing, grammar, speaking and listening — plus a calendar.">
+<title>Learn Persian by saying it first</title>
+<meta name="description" content="Four free tools that take one sentence from your mouth to the page and back. Say it, read it, write it, then hear it from real people.">
+<meta property="og:title" content="Learn Persian by saying it first">
+<meta property="og:description" content="Four free tools that take one sentence from your mouth to the page and back. Say it, read it, write it, then hear it from real people.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://jkcog.github.io/persian-resources/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,500;0,600;1,500&family=Source+Serif+4:ital,wght@0,400;0,600;1,400&family=Noto+Nastaliq+Urdu:wght@500;700&family=Vazirmatn:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/vazirmatn-900.woff2" as="font" type="font/woff2" crossorigin>
 </head>
 <body>
-<div class="topband"></div>
-<div class="wrap">
-
-  <nav class="sitenav">
-    <a href="./" class="current">Learning path</a>
-    <a href="calendar.html">Numbers &amp; calendar</a>
-    <a href="about.html">About</a>
-  </nav>
-
-  <header class="hero">
-    <div class="heading-row">
-      <h1>Persian Learning Center</h1>
-      <span class="eyebrow fa">یادگیری فارسی</span>
+<header class="dark hero">
+  <div class="wrap">
+    <h1>Learn Persian by saying it first</h1>
+    <p id="phrase" class="phrase fa" lang="fa" dir="rtl"></p>
+    <div class="under">
+      <p class="lead"><span id="latin"></span><br>I want to speak Persian.</p>
+      <button type="button" class="plain" data-say="mīkhām fārsī harf bezanam">Listen</button>
     </div>
-    <svg class="brush" viewBox="0 0 190 14" aria-hidden="true"><path d="M2 9 C 34 2, 78 13, 122 6 S 172 1, 188 8" stroke="#1f6168" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-    <p class="tag">
-      One home for a small ecosystem of free, browser-based tools for learning Persian
-      (Farsi): reading the alphabet, writing it by hand, speaking casually, writing
-      formally, and picking it up from YouTube. This page is where they connect, and
-      where your progress across all of them shows up in one place. Everything runs in
-      your browser. Your progress is kept on your own device, never sent anywhere.
-    </p>
-  </header>
-
-  <section id="path">
-    <h2>Your learning path</h2>
-    <div class="path" id="path-cards">
-      <!-- populated by src/main.js so progress numbers can be read live from
-           each app's own localStorage; see noscript fallback below -->
-    </div>
-    <noscript>
-      <p class="lede">
-        JavaScript is off, so progress can't be read. The apps themselves still work:
-        <a href="https://jkcog.github.io/harf-bezan/">Harf Bezan</a> ·
-        <a href="https://jkcog.github.io/noghteh/">Noghteh</a> ·
-        <a href="https://jkcog.github.io/benevis/">Benevis</a> ·
-        <a href="https://jkcog.github.io/dastur/">Dastur</a> ·
-        <a href="https://chromewebstore.google.com/detail/gbajokfmmefepepjkonnedafbdmbnemc">Finglish Subs</a>
-      </p>
-    </noscript>
-  </section>
-
-  <div class="under-hood">
-    <h3>Under the hood</h3>
-    <div class="lib">
-      <h2>persian-core</h2>
-      <p>
-        Several apps here share one library for transliteration and vocabulary
-        instead of each keeping its own copy. It converts between Persian script,
-        macron transliteration (<code>khāneh</code>) and plain ASCII
-        (<code>khaneh</code>) by aligning sounds rather than guessing word by word,
-        and holds a 615-entry lexicon. Zero runtime dependencies, not published to
-        npm: it's source to read, build, or borrow from directly.
-      </p>
-      <a class="source" href="https://github.com/jkcog/persian-core">View persian-core on GitHub →</a>
-    </div>
+    <p class="lead quiet">Four free tools take a sentence like that one from your mouth to the page, and back again.</p>
+    <a id="next" class="primary" href="https://jkcog.github.io/harf-bezan/">Say your first sentence</a>
   </div>
+</header>
 
-  <footer>
-    <div class="links">
-      <a href="https://github.com/jkcog/noghteh">noghteh</a>
-      <a href="https://github.com/jkcog/benevis">benevis</a>
-      <a href="https://github.com/jkcog/dastur">dastur</a>
-      <a href="https://github.com/jkcog/harf-bezan">harf-bezan</a>
-      <a href="https://github.com/jkcog/finglish-subs">finglish-subs</a>
-      <a href="https://github.com/jkcog/persian-core">persian-core</a>
-    </div>
-    Built by <a href="https://github.com/jkcog">jkcog</a>. Source for this page:
-    <a href="https://github.com/jkcog/persian-resources">github.com/jkcog/persian-resources</a>.
-  </footer>
+<main class="wrap">
+  <ol id="steps" class="steps"></ol>
+  <noscript>
+    <p>The tools:
+      <a href="https://jkcog.github.io/harf-bezan/">Harf Bezan</a>,
+      <a href="https://jkcog.github.io/noghteh/">Noghteh</a>,
+      <a href="https://jkcog.github.io/benevis/">Benevis</a>,
+      <a href="https://jkcog.github.io/finglish-subs/">Finglish Subs</a> and
+      <a href="https://jkcog.github.io/dastur/">Dastur</a>.</p>
+  </noscript>
 
-</div>
-<script type="module" src="/src/main.js"></script>
+  <section class="keep">
+    <h2>Keep these by you</h2>
+    <form action="words.html" class="search">
+      <label for="q">Look up a word</label>
+      <div><input id="q" name="q" type="search" autocomplete="off" autocapitalize="off" placeholder="house, khuneh or خونه"><button class="primary">Find</button></div>
+    </form>
+    <ul class="links">
+      <li><a href="sounds.html"><strong>The sounds</strong><span>How to read ā, ī, ū, kh and gh. Two minutes, and every tool here makes sense.</span></a></li>
+      <li><a href="https://jkcog.github.io/dastur/"><strong>Dastur</strong><span>Books, news and signs are written differently from how people talk. Here is how, rule by rule.</span></a></li>
+      <li><a href="calendar.html"><strong>Numbers and dates</strong><span>Counting to a hundred, days, telling the time, and what today is in Iran.</span></a></li>
+    </ul>
+  </section>
+  <p class="quiet">Everything is free and runs in your browser. Your progress stays on your device.</p>
+</main>
+<footer class="wrap">
+  <a href="words.html">Words</a>
+  <a href="sounds.html">Sounds</a>
+  <a href="calendar.html">Numbers and dates</a>
+  <a href="about.html">Spoken and written</a>
+  <a href="https://github.com/jkcog/persian-resources">Source code</a>
+</footer>
+<script type="module" src="/src/home.js"></script>
 </body>
 </html>
